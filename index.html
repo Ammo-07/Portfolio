@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amogh Narayan — IAM / IGA Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#05080f;
+  --bg1:#080d18;
+  --bg2:#0b1120;
+  --bg3:#0f1628;
+  --surface:#121b2e;
+  --surface2:#161f33;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.1);
+  --text:#c9d4e8;
+  --text2:#7888a4;
+  --text3:#4a5a74;
+  --white:#f0f4ff;
+  --accent:#4f9eff;
+  --accent2:#7eb8ff;
+  --accent-glow:rgba(79,158,255,0.15);
+  --accent-border:rgba(79,158,255,0.2);
+  --gold:#c9a96e;
+  --gold-dim:rgba(201,169,110,0.1);
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── CANVAS NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 60px;height:64px;
+  background:rgba(5,8,15,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:700;
+  color:var(--white);letter-spacing:-0.5px;
+}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:36px;align-items:center}
+.nav-links a{
+  color:var(--text2);text-decoration:none;font-size:13px;
+  letter-spacing:0.3px;font-weight:400;transition:color 0.2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s ease;
+}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--accent);color:#05080f !important;
+  padding:8px 20px;border-radius:4px;font-weight:500 !important;
+  transition:opacity 0.2s !important;
+}
+.nav-cta::after{display:none !important}
+.nav-cta:hover{opacity:0.85;color:#05080f !important}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 60px 80px;position:relative;overflow:hidden;
+}
+.hero-orb1{
+  position:absolute;top:-20%;right:-10%;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,158,255,0.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-orb2{
+  position:absolute;bottom:-30%;left:-5%;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,158,255,0.04) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(79,158,255,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,158,255,0.04) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 80% at 60% 40%,black 0%,transparent 70%);
+}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;margin-bottom:32px;
+}
+.hero-eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 8px var(--accent);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero-eyebrow-text{
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);font-weight:500;
+}
+.hero-eyebrow-pipe{color:var(--text3);margin:0 4px}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(56px,7vw,96px);
+  font-weight:900;color:var(--white);
+  line-height:1.0;letter-spacing:-3px;
+  margin-bottom:8px;
+}
+.hero h1 .first{display:block;color:var(--white)}
+.hero h1 .last{display:block;color:transparent;-webkit-text-stroke:1.5px var(--accent2);opacity:0.7}
+.hero-title-line{
+  width:60px;height:2px;background:var(--accent);
+  margin:24px 0 28px;
+}
+.hero-desc{
+  font-size:17px;color:var(--text2);
+  max-width:580px;line-height:1.8;margin-bottom:48px;
+  font-weight:300;
+}
+.hero-desc strong{color:var(--text);font-weight:400}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:#05080f;
+  padding:14px 32px;border-radius:4px;
+  font-weight:500;font-size:14px;text-decoration:none;
+  transition:all 0.2s;letter-spacing:0.3px;
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border2);
+  padding:14px 32px;border-radius:4px;
+  font-size:14px;text-decoration:none;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--white);transform:translateY(-1px)}
+.hero-scroll{
+  position:absolute;bottom:40px;left:60px;
+  display:flex;align-items:center;gap:12px;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text3);
+}
+.hero-scroll-line{width:40px;height:1px;background:var(--text3)}
+
+/* ── METRICS ── */
+.metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--bg1);position:relative;z-index:1;
+}
+.metric{
+  padding:36px 48px;
+  border-right:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.metric:last-child{border-right:none}
+.metric:hover{background:var(--bg2)}
+.metric::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.metric:hover::before{opacity:1}
+.metric-num{
+  font-family:'Playfair Display',serif;
+  font-size:40px;font-weight:700;
+  color:var(--white);line-height:1;margin-bottom:8px;
+  letter-spacing:-1px;
+}
+.metric-num span{color:var(--accent);font-size:28px}
+.metric-label{font-size:12px;color:var(--text2);letter-spacing:0.3px}
+
+/* ── SECTION STRUCTURE ── */
+.section{padding:112px 60px;position:relative}
+.section-alt{background:var(--bg1)}
+.section-header{margin-bottom:64px}
+.section-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:16px;
+}
+.section-tag::before{content:'';width:20px;height:1px;background:var(--accent)}
+.section-h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4vw,48px);font-weight:700;
+  color:var(--white);letter-spacing:-1.5px;line-height:1.1;
+}
+.section-sub{
+  font-size:15px;color:var(--text2);max-width:520px;
+  margin-top:16px;line-height:1.75;font-weight:300;
+}
+
+/* ── EXPERIENCE ── */
+.exp-timeline{display:flex;flex-direction:column;gap:0}
+.exp-entry{
+  display:grid;grid-template-columns:280px 1fr;
+  gap:0;border-top:1px solid var(--border);
+  position:relative;
+}
+.exp-entry:last-child{border-bottom:1px solid var(--border)}
+.exp-left{
+  padding:40px 40px 40px 0;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.exp-left::after{
+  content:'';position:absolute;right:-5px;top:44px;
+  width:9px;height:9px;border-radius:50%;
+  border:1px solid var(--accent);background:var(--bg);
+  box-shadow:0 0 8px rgba(79,158,255,0.4);
+}
+.exp-period{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;font-weight:500;
+}
+.exp-co{
+  font-size:14px;color:var(--text2);margin-bottom:4px;
+}
+.exp-loc{font-size:12px;color:var(--text3)}
+.exp-right{padding:40px 0 40px 48px}
+.exp-role{
+  font-family:'Playfair Display',serif;
+  font-size:22px;font-weight:700;color:var(--white);
+  margin-bottom:20px;letter-spacing:-0.5px;
+}
+.exp-badge{
+  display:inline-block;
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);background:var(--gold-dim);
+  border:1px solid rgba(201,169,110,0.2);
+  padding:3px 10px;border-radius:2px;
+  margin-bottom:16px;vertical-align:middle;margin-left:12px;
+}
+.exp-list{display:flex;flex-direction:column;gap:10px}
+.exp-list li{
+  list-style:none;font-size:14px;color:var(--text2);
+  padding-left:20px;position:relative;line-height:1.65;
+}
+.exp-list li::before{
+  content:'';position:absolute;left:0;top:10px;
+  width:6px;height:1px;background:var(--accent);
+}
+.exp-list li b{color:var(--text);font-weight:500}
+
+/* ── SKILLS ── */
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.skill-block{
+  background:var(--bg1);padding:36px 40px;
+  transition:background 0.3s;
+}
+.skill-block:hover{background:var(--surface)}
+.skill-block-head{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+}
+.skill-block-icon{
+  width:32px;height:32px;border-radius:6px;
+  background:var(--accent-glow);border:1px solid var(--accent-border);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.skill-block-icon svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.skill-block-name{font-size:13px;font-weight:500;color:var(--white);letter-spacing:0.2px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-size:12px;color:var(--text2);
+  border:1px solid var(--border);
+  background:var(--bg2);
+  padding:5px 13px;border-radius:2px;
+  transition:border-color 0.2s,color 0.2s;
+}
+.skill-block:hover .tag{border-color:var(--border2)}
+
+/* ── RESEARCH ── */
+.research-card{
+  background:var(--surface);
+  border:1px solid var(--accent-border);
+  border-radius:2px;
+  position:relative;overflow:hidden;
+}
+.research-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.research-inner{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.research-left{
+  padding:56px 56px;
+  border-right:1px solid var(--border);
+}
+.research-right{padding:56px 56px}
+.research-uni{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:20px;
+}
+.research-title{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:700;color:var(--white);
+  line-height:1.3;margin-bottom:20px;letter-spacing:-0.5px;
+}
+.research-body{font-size:14px;color:var(--text2);line-height:1.8;font-weight:300}
+.research-focus-label{
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text3);margin-bottom:24px;
+}
+.research-points{display:flex;flex-direction:column;gap:20px}
+.rp{display:flex;gap:16px;align-items:flex-start}
+.rp-num{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;color:var(--accent);
+  opacity:0.3;line-height:1;flex-shrink:0;width:32px;
+}
+.rp-text{font-size:14px;color:var(--text2);line-height:1.7;padding-top:6px;font-weight:300}
+
+/* ── ACHIEVEMENTS ── */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border)}
+.ach-card{
+  background:var(--bg1);padding:48px 40px;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.ach-card:hover{background:var(--surface)}
+.ach-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.ach-card:hover::after{opacity:1}
+.ach-eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:24px}
+.ach-num{
+  font-family:'Playfair Display',serif;
+  font-size:56px;font-weight:700;color:var(--white);
+  line-height:1;letter-spacing:-2px;margin-bottom:8px;
+}
+.ach-num span{color:var(--accent)}
+.ach-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:12px}
+.ach-desc{font-size:13px;color:var(--text2);line-height:1.7;font-weight:300}
+
+/* ── CERTS ── */
+.certs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cert-card{
+  display:flex;align-items:flex-start;gap:20px;
+  background:var(--surface);border:1px solid var(--border);
+  padding:24px 28px;border-radius:2px;
+  transition:border-color 0.3s;
+}
+.cert-card:hover{border-color:var(--accent-border)}
+.cert-accent{
+  width:3px;height:36px;background:var(--accent);
+  border-radius:2px;flex-shrink:0;margin-top:2px;opacity:0.6;
+}
+.cert-name{font-size:14px;font-weight:500;color:var(--white);margin-bottom:4px;line-height:1.4}
+.cert-issuer{font-size:12px;color:var(--text2)}
+.cert-year{
+  margin-left:auto;font-size:11px;color:var(--accent);
+  letter-spacing:1px;white-space:nowrap;padding-top:3px;flex-shrink:0;
+}
+
+/* ── CONTACT ── */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-intro{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,3.5vw,42px);font-weight:700;
+  color:var(--white);letter-spacing:-1px;line-height:1.2;margin-bottom:24px;
+}
+.contact-intro span{color:var(--accent)}
+.contact-blurb{font-size:15px;color:var(--text2);line-height:1.8;font-weight:300;margin-bottom:36px}
+.contact-items{display:flex;flex-direction:column;gap:20px}
+.ci{display:flex;align-items:center;gap:16px}
+.ci-icon{
+  width:44px;height:44px;border-radius:4px;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:border-color 0.2s,background 0.2s;
+}
+.ci:hover .ci-icon{border-color:var(--accent-border);background:var(--accent-glow)}
+.ci-icon svg{width:18px;height:18px;stroke:var(--text2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.2s}
+.ci:hover .ci-icon svg{stroke:var(--accent)}
+.ci-label{font-size:11px;color:var(--text3);letter-spacing:0.5px;margin-bottom:2px}
+.ci-val{font-size:14px;color:var(--text)}
+.ci-val a{color:var(--text);text-decoration:none;transition:color 0.2s}
+.ci-val a:hover{color:var(--accent)}
+.contact-avail{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:2px;padding:32px;
+}
+.avail-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:20px}
+.avail-items{display:flex;flex-direction:column;gap:14px}
+.avail-row{display:flex;justify-content:space-between;align-items:center}
+.avail-key{font-size:13px;color:var(--text2)}
+.avail-val{
+  font-size:12px;color:var(--accent);
+  background:var(--accent-glow);border:1px solid var(--accent-border);
+  padding:3px 10px;border-radius:2px;letter-spacing:0.3px;
+}
+.avail-val.gold{color:var(--gold);background:var(--gold-dim);border-color:rgba(201,169,110,0.2)}
+
+/* ── FOOTER ── */
+footer{
+  padding:32px 60px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg);
+}
+.footer-left{
+  font-family:'Playfair Display',serif;
+  font-size:17px;color:var(--white);letter-spacing:-0.3px;
+}
+.footer-left span{color:var(--accent)}
+.footer-right{font-size:12px;color:var(--text3);letter-spacing:0.3px}
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .hero{padding:100px 24px 60px}
+  .section{padding:72px 24px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric{padding:28px 24px}
+  .exp-entry{grid-template-columns:1fr}
+  .exp-left{border-right:none;border-bottom:1px solid var(--border);padding:28px 0 20px}
+  .exp-left::after{display:none}
+  .exp-right{padding:20px 0 28px}
+  .skills-layout{grid-template-columns:1fr}
+  .research-inner{grid-template-columns:1fr}
+  .research-left{border-right:none;border-bottom:1px solid var(--border)}
+  .research-left,.research-right{padding:36px 28px}
+  .ach-grid{grid-template-columns:1fr}
+  .certs-grid{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr;gap:48px}
+  footer{flex-direction:column;gap:8px;text-align:center;padding:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AN<span>.</span></div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#research">Research</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      <span class="hero-eyebrow-text">IAM / IGA Consultant</span>
+      <span class="hero-eyebrow-pipe">·</span>
+      <span class="hero-eyebrow-text">MSc Cyber Security</span>
+      <span class="hero-eyebrow-pipe">·</span>
+      <span class="hero-eyebrow-text">York, UK</span>
+    </div>
+    <h1>
+      <span class="first">Amogh</span>
+      <span class="last">Narayan</span>
+    </h1>
+    <div class="hero-title-line"></div>
+    <p class="hero-desc">
+      Two years engineering identity infrastructure for enterprise clients. Now at the <strong>University of York</strong>, researching adversarial attacks on AI security systems — where identity governance meets the frontier of machine intelligence.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in touch
+      </a>
+      <a href="#experience" class="btn-ghost">View work →</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics fade-up">
+  <div class="metric">
+    <div class="metric-num">2<span>+</span></div>
+    <div class="metric-label">Years in IAM / IGA</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">10<span>+</span></div>
+    <div class="metric-label">Enterprise systems managed</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">1k<span>+</span></div>
+    <div class="metric-label">End users impacted</div>
+  </div>
+  <div class="metric">
+    <div class="metric-num">99<span>%</span></div>
+    <div class="metric-label">Policy compliance achieved</div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-header fade-up">
+    <div class="section-tag">Career</div>
+    <h2 class="section-h2">Work experience</h2>
+    <p class="section-sub">Three years at Simeio, progressing from trainee to senior — building enterprise identity systems across some of the UK and India's largest organisations.</p>
+  </div>
+
+  <div class="exp-timeline">
+    <div class="exp-entry fade-up">
+      <div class="exp-left">
+        <div class="exp-period">Apr 2025 – Aug 2025</div>
+        <div class="exp-co">Simeio</div>
+        <div class="exp-loc">Bengaluru, India</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Senior Identity Analyst <span class="exp-badge">Senior</span></div>
+        <ul class="exp-list">
+          <li>Accelerated access provisioning by <b>35%</b> by engineering automation pipelines and optimising identity lifecycle workflows</li>
+          <li>Architected and deployed RBAC frameworks across <b>3+ enterprise clients</b>, cutting privilege escalation incidents by 45%</li>
+          <li>Enforced <b>SOC 2, ISO 27001, and GDPR</b> compliance via access reviews across 500+ user accounts</li>
+          <li>Cut incident response time by <b>30%</b> through full ServiceNow–IAM integration across 5+ enterprise systems</li>
+          <li>Achieved <b>99%+ policy compliance</b> across Active Directory and cloud environments</li>
+          <li>Mentored and upskilled <b>4 junior analysts</b> in IGA methodology and regulatory standards</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry fade-up">
+      <div class="exp-left">
+        <div class="exp-period">Apr 2024 – Apr 2025</div>
+        <div class="exp-co">Simeio</div>
+        <div class="exp-loc">Bengaluru, India</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Identity Analyst</div>
+        <ul class="exp-list">
+          <li>Managed end-to-end IGA operations across <b>10+ enterprise systems</b> — onboarding, offboarding, certification, and role management</li>
+          <li>Deployed SSO solutions across <b>8+ applications</b>, reducing login friction for 1,000+ end users</li>
+          <li>Detected and neutralised threats by analysing access patterns via <b>Splunk</b> and <b>QRadar</b></li>
+          <li>Eliminated 100% of excessive privileged access across <b>200+ critical accounts</b> via CyberArk</li>
+          <li>Unified identity governance across <b>SAP, Active Directory,</b> and <b>ServiceNow</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-entry fade-up">
+      <div class="exp-left">
+        <div class="exp-period">May 2023 – May 2024</div>
+        <div class="exp-co">Simeio</div>
+        <div class="exp-loc">Bengaluru, India</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Identity Trainee</div>
+        <ul class="exp-list">
+          <li>Administered onboarding and offboarding across <b>Active Directory, LDAP,</b> and cloud platforms for 300+ users</li>
+          <li>Validated permissions and flagged orphaned accounts during access certification campaigns</li>
+          <li>Built hands-on proficiency in <b>SailPoint IdentityIQ, CyberArk,</b> and <b>Okta</b> through live project exposure</li>
+          <li>Triaged security events during incident response, escalating critical issues for faster resolution</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-alt" id="skills">
+  <div class="section-header fade-up">
+    <div class="section-tag">Capabilities</div>
+    <h2 class="section-h2">Skills &amp; tools</h2>
+  </div>
+  <div class="skills-layout fade-up">
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="skill-block-name">IAM / IGA Platforms</div>
+      </div>
+      <div class="tags">
+        <span class="tag">SailPoint IdentityIQ</span>
+        <span class="tag">Saviynt</span>
+        <span class="tag">CyberArk</span>
+        <span class="tag">Okta</span>
+        <span class="tag">PingOne</span>
+        <span class="tag">ForgeRock</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+        <div class="skill-block-name">Enterprise Systems</div>
+      </div>
+      <div class="tags">
+        <span class="tag">ServiceNow</span>
+        <span class="tag">SAP</span>
+        <span class="tag">Active Directory</span>
+        <span class="tag">LDAP</span>
+        <span class="tag">Cloud IAM</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="skill-block-name">Security &amp; SIEM</div>
+      </div>
+      <div class="tags">
+        <span class="tag">Splunk</span>
+        <span class="tag">QRadar</span>
+        <span class="tag">RBAC</span>
+        <span class="tag">Zero Standing Access</span>
+        <span class="tag">Least Privilege</span>
+        <span class="tag">MFA / SSO</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="skill-block-name">Development &amp; Automation</div>
+      </div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Access Automation</span>
+        <span class="tag">Scripting</span>
+        <span class="tag">Audit Reporting</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="skill-block-name">Compliance &amp; Governance</div>
+      </div>
+      <div class="tags">
+        <span class="tag">SOC 2</span>
+        <span class="tag">ISO 27001</span>
+        <span class="tag">GDPR</span>
+        <span class="tag">NIST</span>
+        <span class="tag">SoD Policy</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-block-head">
+        <div class="skill-block-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="skill-block-name">Research</div>
+      </div>
+      <div class="tags">
+        <span class="tag">Prompt Injection</span>
+        <span class="tag">LLM Security</span>
+        <span class="tag">AI Red Teaming</span>
+        <span class="tag">CTF Competitions</span>
+        <span class="tag">Pen Testing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="section" id="research">
+  <div class="section-header fade-up">
+    <div class="section-tag">MSc Dissertation</div>
+    <h2 class="section-h2">Current research</h2>
+  </div>
+  <div class="research-card fade-up">
+    <div class="research-inner">
+      <div class="research-left">
+        <div class="research-uni">University of York · 2025 – 2026</div>
+        <div class="research-title">Prompt Injection Attacks on Large Language Models</div>
+        <p class="research-body">Investigating how adversarial inputs manipulate LLM-based systems — with a specific focus on AI-integrated vulnerability detection pipelines, a gap no prior research has directly addressed. The goal is to map the attack surface and build practical defences for enterprise AI tools.</p>
+      </div>
+      <div class="research-right">
+        <div class="research-focus-label">Focus areas</div>
+        <div class="research-points">
+          <div class="rp">
+            <div class="rp-num">1</div>
+            <div class="rp-text">Mapping how malicious inputs bypass security controls in LLM-based systems and manipulate model behaviour</div>
+          </div>
+          <div class="rp">
+            <div class="rp-num">2</div>
+            <div class="rp-text">Testing prompt injection techniques against AI-integrated vulnerability detection tools in controlled environments</div>
+          </div>
+          <div class="rp">
+            <div class="rp-num">3</div>
+            <div class="rp-text">Developing defensive frameworks to secure enterprise AI tools against prompt-based exploitation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section section-alt" id="achievements">
+  <div class="section-header fade-up">
+    <div class="section-tag">Impact</div>
+    <h2 class="section-h2">Key achievements</h2>
+  </div>
+  <div class="ach-grid fade-up">
+    <div class="ach-card">
+      <div class="ach-eyebrow">IAM Automation · 2025</div>
+      <div class="ach-num">40<span>%</span></div>
+      <div class="ach-title">Reduction in manual processing time</div>
+      <div class="ach-desc">Python-based access automation eliminated human error from access reviews across 3 client environments, cutting the request backlog by 60% in the first month.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-eyebrow">Incident Response · 2024</div>
+      <div class="ach-num">10k<span>+</span></div>
+      <div class="ach-title">Users protected from data breach</div>
+      <div class="ach-desc">Intercepted and neutralised unauthorised access attempts. NIST-aligned playbooks slashed mean time to resolution by 25% and prevented recurrence.</div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-eyebrow">Access Governance · 2024</div>
+      <div class="ach-num">99<span>%</span></div>
+      <div class="ach-title">Policy compliance across monitored accounts</div>
+      <div class="ach-desc">Achieved near-perfect compliance across Active Directory and cloud environments, eliminating excessive privileged access across 200+ critical system accounts.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section">
+  <div class="section-header fade-up">
+    <div class="section-tag">Credentials</div>
+    <h2 class="section-h2">Certifications</h2>
+  </div>
+  <div class="certs-grid fade-up">
+    <div class="cert-card">
+      <div class="cert-accent"></div>
+      <div>
+        <div class="cert-name">Saviynt IGA Level 100 Self-Paced Training</div>
+        <div class="cert-issuer">Saviynt University / (ISC)²</div>
+      </div>
+      <div class="cert-year">Dec 2024</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-accent"></div>
+      <div>
+        <div class="cert-name">Application Access Governance (AAG) Fundamentals</div>
+        <div class="cert-issuer">Saviynt Learn / (ISC)²</div>
+      </div>
+      <div class="cert-year">Jul 2024</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-accent"></div>
+      <div>
+        <div class="cert-name">PingOne Advanced Identity Cloud for Administrators (AIC-330)</div>
+        <div class="cert-issuer">Ping Identity / ForgeRock</div>
+      </div>
+      <div class="cert-year">Jul 2024</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-accent"></div>
+      <div>
+        <div class="cert-name">Google Cybersecurity Professional Certificate</div>
+        <div class="cert-issuer">Google</div>
+      </div>
+      <div class="cert-year">2024</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="section-header fade-up">
+    <div class="section-tag">Contact</div>
+  </div>
+  <div class="contact-layout fade-up">
+    <div>
+      <div class="contact-intro">Let's build something <span>secure</span> together.</div>
+      <p class="contact-blurb">Open to IAM/IGA, cybersecurity, and AI security roles in the UK. Available 20 hrs/week during term and full-time during university breaks.</p>
+      <div class="contact-items">
+        <div class="ci">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <div class="ci-label">Email</div>
+            <div class="ci-val"><a href="mailto:narayanamogh06@gmail.com">narayanamogh06@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div>
+            <div class="ci-label">LinkedIn</div>
+            <div class="ci-val"><a href="https://www.linkedin.com/in/amogh-narayan-a0b795148/" target="_blank">linkedin.com/in/amogh-narayan</a></div>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z"/></svg></div>
+          <div>
+            <div class="ci-label">Phone</div>
+            <div class="ci-val"><a href="tel:+447570608029">+44 7570 608029</a></div>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-val">York, United Kingdom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-avail">
+      <div class="avail-title">Availability</div>
+      <div class="avail-items">
+        <div class="avail-row">
+          <span class="avail-key">Right to work</span>
+          <span class="avail-val">UK Student Visa</span>
+        </div>
+        <div class="avail-row">
+          <span class="avail-key">During term</span>
+          <span class="avail-val">20 hrs / week</span>
+        </div>
+        <div class="avail-row">
+          <span class="avail-key">During breaks</span>
+          <span class="avail-val gold">Full-time</span>
+        </div>
+        <div class="avail-row">
+          <span class="avail-key">Languages</span>
+          <span class="avail-val">English · Hindi</span>
+        </div>
+        <div class="avail-row">
+          <span class="avail-key">Interests</span>
+          <span class="avail-val">CTF · Pen Testing · Research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">Amogh Narayan<span>.</span></div>
+  <div class="footer-right">IAM / IGA Consultant · MSc Cyber Security, University of York · York, UK</div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
