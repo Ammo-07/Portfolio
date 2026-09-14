@@ -328,6 +328,48 @@ nav{
   opacity:0.3;line-height:1;flex-shrink:0;width:32px;
 }
 .rp-text{font-size:14px;color:var(--text2);line-height:1.7;padding-top:6px;font-weight:300}
+.research-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:28px;
+  font-size:12px;color:var(--accent);text-decoration:none;letter-spacing:0.3px;
+  transition:color 0.2s;
+}
+.research-link:hover{color:var(--accent2)}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.proj-card{
+  background:var(--bg1);padding:40px;
+  display:flex;flex-direction:column;
+  transition:background 0.3s;
+}
+.proj-card:hover{background:var(--surface)}
+.proj-tag{
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text3);margin-bottom:12px;
+}
+.proj-title{
+  font-family:'Playfair Display',serif;
+  font-size:19px;font-weight:700;color:var(--white);
+  line-height:1.3;letter-spacing:-0.3px;margin-bottom:14px;
+}
+.proj-desc{
+  font-size:13.5px;color:var(--text2);line-height:1.75;
+  font-weight:300;margin-bottom:20px;flex-grow:1;
+}
+.proj-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.proj-tool{
+  font-size:11px;color:var(--text2);
+  border:1px solid var(--border);background:var(--bg2);
+  padding:4px 10px;border-radius:2px;
+}
+.proj-card:hover .proj-tool{border-color:var(--border2)}
+.proj-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;color:var(--accent);text-decoration:none;
+  letter-spacing:0.2px;transition:color 0.2s;
+}
+.proj-link:hover{color:var(--accent2)}
+.proj-note{font-size:11px;color:var(--text3);font-style:italic}
 
 /* ── ACHIEVEMENTS ── */
 .ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border)}
@@ -446,6 +488,7 @@ footer{
   .research-inner{grid-template-columns:1fr}
   .research-left{border-right:none;border-bottom:1px solid var(--border)}
   .research-left,.research-right{padding:36px 28px}
+  .proj-grid{grid-template-columns:1fr}
   .ach-grid{grid-template-columns:1fr}
   .certs-grid{grid-template-columns:1fr}
   .contact-layout{grid-template-columns:1fr;gap:48px}
@@ -462,6 +505,7 @@ footer{
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
     <a href="#achievements">Achievements</a>
     <a href="#contact" class="nav-cta">Contact</a>
   </div>
@@ -487,7 +531,7 @@ footer{
     </h1>
     <div class="hero-title-line"></div>
     <p class="hero-desc">
-      Two years engineering identity infrastructure for enterprise clients. Now at the <strong>University of York</strong>, researching adversarial attacks on AI security systems — where identity governance meets the frontier of machine intelligence.
+      Two years engineering identity infrastructure for enterprise clients. At the <strong>University of York</strong>, completed MSc dissertation research showing that a single line of text can defeat AI-based vulnerability detection — where identity governance meets the frontier of machine intelligence.
     </p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">
@@ -634,6 +678,8 @@ footer{
         <span class="tag">Zero Standing Access</span>
         <span class="tag">Least Privilege</span>
         <span class="tag">MFA / SSO</span>
+        <span class="tag">Network Forensics</span>
+        <span class="tag">Packet Analysis</span>
       </div>
     </div>
     <div class="skill-block">
@@ -646,6 +692,7 @@ footer{
         <span class="tag">Access Automation</span>
         <span class="tag">Scripting</span>
         <span class="tag">Audit Reporting</span>
+        <span class="tag">Applied Statistics</span>
       </div>
     </div>
     <div class="skill-block">
@@ -659,6 +706,8 @@ footer{
         <span class="tag">GDPR</span>
         <span class="tag">NIST</span>
         <span class="tag">SoD Policy</span>
+        <span class="tag">STRIDE</span>
+        <span class="tag">ISO 31000</span>
       </div>
     </div>
     <div class="skill-block">
@@ -670,6 +719,8 @@ footer{
         <span class="tag">Prompt Injection</span>
         <span class="tag">LLM Security</span>
         <span class="tag">AI Red Teaming</span>
+        <span class="tag">Federated Learning</span>
+        <span class="tag">Human-Error Analysis</span>
         <span class="tag">CTF Competitions</span>
         <span class="tag">Pen Testing</span>
       </div>
@@ -680,30 +731,31 @@ footer{
 <!-- RESEARCH -->
 <section class="section" id="research">
   <div class="section-header fade-up">
-    <div class="section-tag">MSc Dissertation</div>
-    <h2 class="section-h2">Current research</h2>
+    <div class="section-tag">MSc Dissertation · Completed</div>
+    <h2 class="section-h2">Research</h2>
   </div>
   <div class="research-card fade-up">
     <div class="research-inner">
       <div class="research-left">
-        <div class="research-uni">University of York · 2025 – 2026</div>
-        <div class="research-title">Prompt Injection Attacks on Large Language Models</div>
-        <p class="research-body">Investigating how adversarial inputs manipulate LLM-based systems — with a specific focus on AI-integrated vulnerability detection pipelines, a gap no prior research has directly addressed. The goal is to map the attack surface and build practical defences for enterprise AI tools.</p>
+        <div class="research-uni">University of York · 2025 – 2026 · Submitted September 2026</div>
+        <div class="research-title">Prompt Injection Attacks on LLM-based Systems</div>
+        <p class="research-body">Tested whether prompt injection — hiding an instruction inside source code so a language model reads it as a command rather than data — can fool an LLM-based vulnerability detector into missing real security flaws. Built a reproducible detection pipeline and tested it against an open-source code model across twelve vulnerability types spanning C, Java, and JavaScript. Eleven of twelve types collapsed to near-zero detection under a single well-placed line of text, with no special access required — a finding with direct implications for how organisations should trust and audit AI-assisted security controls.</p>
+        <a href="https://github.com/Ammo-07/llm-vulnerability-detector-prompt-injection" target="_blank" class="research-link">View code &amp; report on GitHub →</a>
       </div>
       <div class="research-right">
         <div class="research-focus-label">Focus areas</div>
         <div class="research-points">
           <div class="rp">
             <div class="rp-num">1</div>
-            <div class="rp-text">Mapping how malicious inputs bypass security controls in LLM-based systems and manipulate model behaviour</div>
+            <div class="rp-text">Systematic threat modelling: designed 10 attack variants across two channels (code comments and code identifiers) and three wording styles, measured against a realistic black-box attacker with no access to the model or its weights</div>
           </div>
           <div class="rp">
             <div class="rp-num">2</div>
-            <div class="rp-text">Testing prompt injection techniques against AI-integrated vulnerability detection tools in controlled environments</div>
+            <div class="rp-text">Evidence-based evaluation at scale: 120 test conditions across 12 CWE-classified vulnerability types, measuring detector recall against ground-truth labelled datasets</div>
           </div>
           <div class="rp">
             <div class="rp-num">3</div>
-            <div class="rp-text">Developing defensive frameworks to secure enterprise AI tools against prompt-based exploitation</div>
+            <div class="rp-text">Practical governance implication: comment-based and identifier-based attacks need different defences, meaning AI security tooling can't be trusted on a single mitigation — directly relevant to how automated controls should be verified before organisations rely on them</div>
           </div>
         </div>
       </div>
@@ -711,8 +763,80 @@ footer{
   </div>
 </section>
 
+<!-- PROJECTS / COURSEWORK -->
+<section class="section section-alt" id="projects">
+  <div class="section-header fade-up">
+    <div class="section-tag">MSc Coursework</div>
+    <h2 class="section-h2">Selected projects</h2>
+    <p class="section-sub">Applied security, risk, and governance frameworks to real and simulated scenarios across the MSc — each demonstrating a different facet of evidence-based, verification-first analysis.</p>
+  </div>
+  <div class="proj-grid fade-up">
+
+    <div class="proj-card">
+      <div class="proj-tag">Risk Assessment · Human Factors</div>
+      <div class="proj-title">Human Error &amp; AI-Generated Risk Assessment</div>
+      <p class="proj-desc">Applied human-error analysis frameworks to a real interactive system, then used generative AI to draft a professional risk assessment for a fictional startup — critically evaluating the AI's output against UK regulatory and risk-management frameworks, catching a mathematically invalid result and a safety-critical reasoning failure the AI had missed.</p>
+      <div class="proj-tools">
+        <span class="proj-tool">HEHAZOP</span>
+        <span class="proj-tool">HEART</span>
+        <span class="proj-tool">STRIDE</span>
+        <span class="proj-tool">ISO 31000</span>
+        <span class="proj-tool">ALARP</span>
+        <span class="proj-tool">UK GDPR</span>
+        <span class="proj-tool">Google Gemini</span>
+      </div>
+      <a href="https://github.com/Ammo-07/msc-cybersecurity-coursework/tree/main/human-error-and-ai-risk-assessment" target="_blank" class="proj-link">View on GitHub →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-tag">Research Proposal · Privacy-Preserving AI</div>
+      <div class="proj-title">Federated Learning for Privacy-Preserving Healthcare AI</div>
+      <p class="proj-desc">A 3-minute research-pitch presentation proposing a federated learning framework so hospitals could jointly train disease-prediction models without patient data ever leaving their premises — addressing the direct conflict between GDPR compliance and the data reliable diagnostic models need.</p>
+      <div class="proj-tools">
+        <span class="proj-tool">Federated Learning</span>
+        <span class="proj-tool">TensorFlow Federated</span>
+        <span class="proj-tool">UK GDPR</span>
+        <span class="proj-tool">Data Protection Act 2018</span>
+        <span class="proj-tool">Technical Communication</span>
+      </div>
+      <a href="https://github.com/Ammo-07/msc-cybersecurity-coursework/tree/main/federated-learning-research-proposal" target="_blank" class="proj-link">View on GitHub →</a>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-tag">Network Security</div>
+      <div class="proj-title">Forensic Analysis &amp; Secure Network Design</div>
+      <p class="proj-desc">Investigated a network intrusion by correlating packet-capture evidence, distinguishing genuine reconnaissance from a false denial-of-service signature. Separately, applied segregation-of-duties principles to redesign a financial system's network architecture following a real-world internal control failure, and evaluated web-tracking mechanisms and privacy countermeasures.</p>
+      <div class="proj-tools">
+        <span class="proj-tool">Packet Analysis</span>
+        <span class="proj-tool">ARP / MAC Correlation</span>
+        <span class="proj-tool">Segregation of Duties</span>
+        <span class="proj-tool">Network Segmentation</span>
+        <span class="proj-tool">Incident Reporting</span>
+        <span class="proj-tool">Privacy &amp; Tracking Analysis</span>
+      </div>
+      <span class="proj-note">Coursework materials not publicly distributed</span>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-tag">Applied Statistics</div>
+      <div class="proj-title">Real-World Data Analysis</div>
+      <p class="proj-desc">Analysed real-world international datasets using non-parametric statistical methods, with rigorous data-quality assessment — missingness, outliers, distributional testing — and effect-size reporting alongside statistical significance.</p>
+      <div class="proj-tools">
+        <span class="proj-tool">Python</span>
+        <span class="proj-tool">pandas</span>
+        <span class="proj-tool">SciPy</span>
+        <span class="proj-tool">Mann-Whitney U</span>
+        <span class="proj-tool">Spearman Correlation</span>
+        <span class="proj-tool">Data Quality Assessment</span>
+      </div>
+      <span class="proj-note">Coursework materials not publicly distributed</span>
+    </div>
+
+  </div>
+</section>
+
 <!-- ACHIEVEMENTS -->
-<section class="section section-alt" id="achievements">
+<section class="section" id="achievements">
   <div class="section-header fade-up">
     <div class="section-tag">Impact</div>
     <h2 class="section-h2">Key achievements</h2>
@@ -740,7 +864,7 @@ footer{
 </section>
 
 <!-- CERTIFICATIONS -->
-<section class="section">
+<section class="section section-alt">
   <div class="section-header fade-up">
     <div class="section-tag">Credentials</div>
     <h2 class="section-h2">Certifications</h2>
@@ -782,14 +906,14 @@ footer{
 </section>
 
 <!-- CONTACT -->
-<section class="section section-alt" id="contact">
+<section class="section" id="contact">
   <div class="section-header fade-up">
     <div class="section-tag">Contact</div>
   </div>
   <div class="contact-layout fade-up">
     <div>
       <div class="contact-intro">Let's build something <span>secure</span> together.</div>
-      <p class="contact-blurb">Open to IAM/IGA, cybersecurity, and AI security roles in the UK. Available 20 hrs/week during term and full-time during university breaks.</p>
+      <p class="contact-blurb">Open to IAM/IGA, cybersecurity, and AI security roles in the UK. Available full-time, effective immediately.</p>
       <div class="contact-items">
         <div class="ci">
           <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
@@ -829,11 +953,7 @@ footer{
           <span class="avail-val">UK Student Visa</span>
         </div>
         <div class="avail-row">
-          <span class="avail-key">During term</span>
-          <span class="avail-val">20 hrs / week</span>
-        </div>
-        <div class="avail-row">
-          <span class="avail-key">During breaks</span>
+          <span class="avail-key">Availability</span>
           <span class="avail-val gold">Full-time</span>
         </div>
         <div class="avail-row">
